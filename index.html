@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz-Tabelle</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <h1>Quiz-Tabelle</h1>
+  <div class="header-controls">
+    <label class="search">
+      <span>Suche</span>
+      <input type="text" id="search" placeholder="Frage oder Antwort suchen">
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="themeToggle" checked>
+      <span>Dark Mode</span>
+    </label>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat"><span>Team 1 richtig</span><strong id="team1Count">0</strong></div>
+  <div class="stat"><span>Team 2 richtig</span><strong id="team2Count">0</strong></div>
+  <button id="resetBtn">Häkchen zurücksetzen</button>
+  <button id="exportBtn">Export JSON</button>
+  <label class="import">
+    <input type="file" id="importFile" accept="application/json">
+    <span>Import JSON</span>
+  </label>
+  <button id="clearAllBtn">Alle Fragen löschen</button>
+</section>
+
+<table id="quizTable">
+  <thead>
+    <tr>
+      <th>Nr.</th>
+      <th>Frage</th>
+      <th>Antwort</th>
+      <th>Team 1 richtig?</th>
+      <th>Team 2 richtig?</th>
+      <th>Aktionen</th>
+    </tr>
+  </thead>
+  <tbody id="quizBody"></tbody>
+</table>
+
+<h3>Neue Frage hinzufügen</h3>
+<label>Frage: <input type="text" id="newQuestion"></label>
+<label>Antwort: <input type="text" id="newAnswer"></label>
+<button id="addBtn">Frage hinzufügen</button>
+
+<h3>Mehrfach aus Text hinzufügen</h3>
+<p>Format: Frage → Antwort (eine Zeile pro Eintrag)</p>
+<textarea id="bulkText" rows="8" placeholder="Beispiel:
+Wie viele Jahre dauert ein Jahrzehnt? → 10 Jahre
+Wie viele Knochen hat ein erwachsener Mensch? → 206"></textarea>
+<button id="bulkAddBtn">Aus Text hinzufügen</button>
+<button id="bulkReplaceBtn">Liste ersetzen</button>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
